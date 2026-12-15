@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comic Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600&family=Luckiest+Guy&family=Nunito:wght@400;600;800&family=Patrick+Hand&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bd-assets/fonts.css">
 <style>
 :root{
   /* Atelier de BD : encre noire, papier blanc, jaune "pop" pour l'action, cyan pour la sélection */
@@ -247,63 +246,215 @@ a.hbtn{text-decoration:none}
   .logo span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===================== Socle Mr G's (charte commune, version 15/12/2026) =====================
+   Jetons copiés de « Prototype – Mr G's design system » (tokens.css + composants mg-).
+   Comic Lab garde sa personnalité dans la page de BD (polices BD, bulles, couleurs de la palette) ;
+   seule la charpente (barre, rail, panneaux, fenêtres, boutons) passe à la charte. */
+:root{
+  --bg:#fff8f0;--surface:#ffffff;--surface-2:#f4efee;--line:#e6e3ee;--line-strong:#7a8296;
+  --ink:#1e2433;--muted:#646b7d;--brand-orange:#ef5a27;--accent:#c9410f;--on-accent:#ffffff;
+  --accent-edge:#8f2e0b;--accent-soft:#fde4d9;--focus:#2f6fde;--good:#16794a;--good-soft:#dff5ea;
+  --bad:#b9342e;--bad-soft:#fce4e2;
+  --tool-arcade:#ef5a27;--tool-words:#1e9e62;--tool-puzzle:#2f6fde;--tool-docs:#7b4bd6;--tool-hub:#0b9aa6;--tool-comic:#e2367a;
+  --shadow-card:0 1px 2px rgba(40,40,90,.05),0 10px 30px rgba(40,40,90,.08);
+  --shadow-lift:0 16px 36px rgba(40,40,90,.14);--shadow-dialog:0 30px 80px rgba(0,0,0,.35);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+  --radius-sm:10px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;--radius-pill:999px;
+  --tap-min:44px;--tap-board:72px;--content-max:1180px;
+  --font-text:Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;
+  /* Remappage des anciennes variables de Comic Lab vers les jetons */
+  --font-display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --font-body:var(--font-text);
+  --paper:#ffffff;--desk:var(--surface-2);--panel:var(--surface-2);
+  --pop:var(--accent);--pop-ink:var(--on-accent);--sel:var(--focus);--danger:var(--bad);
+  --appbar-h:64px;
+}
+body{font-size:15px;font-weight:600}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],input[type=search],input[type=url],input[type=number],select,textarea{font-size:16px;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);min-height:var(--tap-min);padding:8px 12px}
+textarea{min-height:80px}
+input[type=range]{accent-color:var(--accent)}
+
+/* --- Barre commune (AppBar) --- */
+#app{grid-template-rows:var(--appbar-h) 1fr}
+header{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);gap:8px;padding:0 12px}
+.mg-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0;flex:none}
+.mg-brand__mark{width:40px;height:40px;border-radius:12px;background:var(--tool-comic);display:grid;place-items:center;flex:none;color:#fff;font:400 20px/1 var(--font-display);box-shadow:0 3px 0 color-mix(in srgb,var(--tool-comic) 65%,#000)}
+.mg-brand__name{font:400 22px/1 var(--font-display);white-space:nowrap;letter-spacing:.01em}
+.mg-brand__name small{display:block;font:800 12px/1.2 var(--font-text);color:var(--muted);margin-top:3px;letter-spacing:0}
+#projTitle{background:var(--surface);border:1.5px solid var(--line-strong);color:var(--ink);border-radius:var(--radius-sm);width:190px;min-height:40px;font-weight:700}
+.hgroup{gap:4px}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap-min);min-width:var(--tap-min);padding:0 14px;border-radius:var(--radius-md);border:2px solid var(--line);background:var(--surface);color:var(--ink);font:800 15px/1.2 var(--font-text);transition:transform .12s,border-color .12s;white-space:nowrap}
+.hbtn:hover{background:var(--surface);border-color:var(--line-strong);transform:translateY(-1px)}
+.hbtn svg{flex:none}
+.hbtn.icon{padding:0}
+.hbtn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 4px 0 var(--accent-edge);font-weight:800}
+.hbtn.primary:hover{filter:none;border-color:var(--accent)}
+.hbtn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-edge)}
+.hbtn.publish{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.hbtn.publish:hover{filter:none}
+.hbtn.ghost{border-color:transparent;background:transparent}
+.hbtn.ghost:hover{background:var(--surface-2);border-color:transparent}
+.hbtn:disabled{opacity:.4;transform:none}
+#zoomLbl{font-weight:800;color:var(--muted);min-width:48px}
+.cloudstat{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius-pill);padding:6px 12px;font-size:13px}
+.cloudstat.err{color:var(--bad);background:var(--bad-soft)}.cloudstat.wait{color:var(--muted)}
+.menu-list{top:calc(100% + 8px);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-dialog);padding:8px;min-width:270px}
+.menu-list button{min-height:var(--tap-min);border-radius:var(--radius-md);font-weight:700;padding:8px 10px}
+.menu-list button svg{flex:none;color:var(--muted)}
+.menu-list button:hover{background:var(--surface-2)}
+.menu-list small{font-weight:600;font-size:13px}
+.menu-list .ver{display:block;text-align:right;color:var(--muted);font-size:13px;padding:4px 8px 0}
+/* Sélecteur d'outils Mr G's */
+.mg-suite{position:relative}
+.mg-suite__panel{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-dialog);padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;z-index:60}
+.mg-suite__panel[hidden]{display:none}
+.mg-suite__panel p{grid-column:1/-1;margin:0 4px 4px;font:400 18px var(--font-display)}
+.mg-suite__app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:var(--radius-md);color:var(--ink);text-decoration:none;font:800 13px/1.2 var(--font-text);text-align:center}
+a.mg-suite__app:hover{background:var(--surface-2)}
+.mg-suite__app[aria-current=true]{background:var(--accent-soft)}
+.mg-suite__ico{width:48px;height:48px;border-radius:14px;background:var(--tool);display:grid;place-items:center;color:#fff;font:400 22px/1 var(--font-display);box-shadow:0 3px 0 color-mix(in srgb,var(--tool) 65%,#000)}
+
+/* --- Rail et bibliothèques --- */
+#rail{background:var(--surface);border-right-color:var(--line);gap:6px}
+.tab{font-size:13px;font-weight:800;border-radius:var(--radius-md);min-height:60px;justify-content:center;gap:4px}
+.tab .ico{font-size:0;line-height:0}
+.tab .ico svg{width:24px;height:24px}
+.tab.active{background:var(--accent-soft);color:var(--ink);border:2px solid var(--accent);box-shadow:none}
+.tab.active .ico{color:var(--accent)}
+#library{background:var(--surface);padding:16px}
+#library h2{font-family:var(--font-display);font-size:28px;letter-spacing:.01em;text-shadow:none;color:var(--ink)}
+#library h3{font-size:13px;font-weight:800;letter-spacing:.04em}
+#library p.hint{font-size:14px}
+.tile{border:2px solid var(--line);background:var(--surface-2);border-radius:var(--radius-sm)}
+.tile:hover{border-color:var(--line-strong);box-shadow:var(--shadow-lift)}
+.tile.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tile .cap{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 3px}
+.tile.char{background:linear-gradient(#fff8f0,#fde4d9)}
+.ex{font-size:13px;border-radius:var(--radius-sm);min-height:var(--tap-min)}
+.ex:hover{border-color:var(--line-strong);background:var(--accent-soft)}
+.ctab{min-height:40px;padding:0 16px;font-size:14px;background:var(--surface-2);color:var(--muted)}
+.ctab.on{background:var(--accent);color:var(--on-accent);box-shadow:0 2px 0 var(--accent-edge)}
+.ctab.dice{background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+.chip{font-size:13px;min-height:36px;padding:4px 12px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bigbtn{border-radius:var(--radius-md);min-height:var(--tap-min)}
+.bigbtn small{font-size:13px}
+.bigbtn.write{background:var(--accent-soft);border:2px solid var(--accent);color:var(--ink)}
+.bigbtn.write.on{background:var(--focus);border-color:var(--focus);color:#fff}
+.note{background:var(--accent-soft);border-color:#f6c5ae;font-size:13.5px;border-radius:var(--radius-md)}
+.note kbd{font-size:13px}
+.field label,.lbl{font-size:13px;font-weight:800}
+.sw.on{outline-color:var(--focus)}
+/* --- Panneau de propriétés, pages, boutons secondaires --- */
+#props{background:var(--surface);padding:16px}
+#props h2{font-family:var(--font-display);font-size:22px;letter-spacing:.01em}
+.mini{min-height:40px;border:2px solid var(--line);border-radius:var(--radius-sm);font-weight:800;font-size:14px;padding:6px 12px}
+.mini:hover{border-color:var(--line-strong)}
+.mini.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btnrow .mini{font-size:13px}
+#pagesBar{background:color-mix(in srgb,var(--surface) 94%,transparent)}
+.pg{min-height:40px;border-radius:var(--radius-pill);padding:0 16px;color:var(--muted)}
+.pg.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+body.touch .mini,body.touch .pg,body.touch .ctab,body.touch .chip{min-height:var(--tap-min)}
+/* --- Fenêtres --- */
+.modal{border-radius:var(--radius-lg);box-shadow:var(--shadow-dialog);padding:24px}
+.modal h2{font-family:var(--font-display);font-size:28px;letter-spacing:.01em}
+.libcard{border-radius:var(--radius-lg);box-shadow:var(--shadow-card);border:2px solid transparent}
+.libcard.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.libcard small{font-size:13px}
+.lcode{color:var(--focus)!important}
+.bigcode{background:var(--accent-soft);border-color:var(--accent);border-radius:var(--radius-md)}
+#charPreview{background:radial-gradient(circle at 50% 40%,#fff8f0,#fde4d9);border:2px solid var(--line);box-shadow:var(--shadow-card);border-radius:var(--radius-lg)}
+#reader .modal{background:#18212d}
+#toast{background:var(--ink);border-radius:var(--radius-md);font-weight:800}
+.adjhint{background:var(--focus)}
+.closep{width:44px;height:44px}
+
+[hidden]{display:none!important}
+header>*{flex:none}
+header .spacer{flex:1 1 0;min-width:0}
+.mini svg,.pg svg{vertical-align:-4px}
+.tile .cap{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;hyphens:auto;-webkit-hyphens:auto;letter-spacing:-.01em}
+@media (max-width:1440px){header .mg-brand__name small{display:none}#libBtn .t,#readBtn .t,#fileBtn .t,#undoBtn .t{display:none}#libBtn,#readBtn,#fileBtn,#undoBtn{padding:0}}
+@media (max-width:1180px){header .mg-brand__name small{display:none}#projTitle{width:120px}}
+@media (max-width:860px){
+  #library,#props{top:var(--appbar-h)}
+  header .mg-brand__name{display:none}
+  #zoomLbl{display:none}
+}
+@media (max-width:560px){#projTitle,#redoBtn,#libBtn{display:none}.hgroup.zoom{display:none}header{gap:6px;padding:0 8px}} /* sur téléphone : Mes BD reste dans le menu Projet */
+@media (prefers-reduced-motion:reduce){.hbtn:hover{transform:none}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-  <div class="logo">Comic <span>Lab</span></div>
+  <a class="mg-brand" href="#" aria-label="Comic Lab"><span class="mg-brand__mark">C</span><span class="mg-brand__name">Comic Lab<small>Atelier de bande dessinée</small></span></a>
   <input id="projTitle" type="text" value="Ma BD" aria-label="Titre de la BD">
   <div class="hgroup">
-    <button class="hbtn" id="undoBtn" title="Annuler (Ctrl+Z)">↶<span class="t">Annuler</span></button>
-    <button class="hbtn" id="redoBtn" title="Rétablir (Ctrl+Y)">↷</button>
+    <button class="hbtn ghost" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="t">Annuler</span></button>
+    <button class="hbtn ghost icon" id="redoBtn" title="Rétablir (Ctrl+Y)" aria-label="Rétablir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
   </div>
-  <div class="hgroup">
-    <button class="hbtn" id="zoomOut" title="Dézoomer">−</button>
+  <div class="hgroup zoom">
+    <button class="hbtn ghost icon" id="zoomOut" title="Dézoomer" aria-label="Dézoomer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
     <span id="zoomLbl">100%</span>
-    <button class="hbtn" id="zoomIn" title="Zoomer">+</button>
-    <button class="hbtn" id="zoomFit" title="Adapter à l'écran">⤢</button>
+    <button class="hbtn ghost icon" id="zoomIn" title="Zoomer" aria-label="Zoomer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="hbtn ghost icon" id="zoomFit" title="Adapter à l'écran" aria-label="Adapter à l'écran"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
   </div>
   <div class="spacer"></div>
-  <a class="hbtn" id="backWall" hidden>← Mur</a>
-  <button class="hbtn publish" id="publishBtn" hidden>📤<span class="t"> Publier sur le mur</span></button>
+  <a class="hbtn" id="backWall" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Mur</a>
+  <button class="hbtn publish" id="publishBtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span class="t">Publier sur le mur</span></button>
   <span class="cloudstat" id="cloudStat" hidden></span>
-  <button class="hbtn" id="libBtn" title="Mes BD : reprendre une BD, code de reprise">📚<span class="t"> Mes BD</span></button>
-  <button class="hbtn" id="readBtn" title="Lire la BD en plein écran">📖<span class="t">Lire</span></button>
+  <button class="hbtn" id="libBtn" title="Mes BD : reprendre une BD, code de reprise"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17.5 5.5 3.2.9-3.5 13.1-3.2-.9"/></svg><span class="t">Mes BD</span></button>
+  <button class="hbtn" id="readBtn" title="Lire la BD en plein écran"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg><span class="t">Lire</span></button>
   <div class="menu">
-    <button class="hbtn" id="fileBtn">📁<span class="t">Projet</span></button>
+    <button class="hbtn" id="fileBtn" aria-label="Projet"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t">Projet</span></button>
     <div class="menu-list" id="fileMenu">
-      <button data-act="lib">📚 <span>Mes BD<br><small>reprendre une BD, code de reprise</small></span></button>
-      <button data-act="save">💾 <span>Enregistrer le projet<br><small>fichier .json à rouvrir plus tard</small></span></button>
-      <button data-act="open">📂 <span>Ouvrir un projet<br><small>un fichier .json enregistré avant</small></span></button>
+      <button data-act="lib"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17.5 5.5 3.2.9-3.5 13.1-3.2-.9"/></svg><span>Mes BD<br><small>reprendre une BD, code de reprise</small></span></button>
+      <button data-act="save"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8M7 21v-7h10v7"/></svg><span>Enregistrer le projet<br><small>fichier .json à rouvrir plus tard</small></span></button>
+      <button data-act="open"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7l-4 9z"/><path d="m3 19 3-8h17l-3 8z"/></svg><span>Ouvrir un projet<br><small>un fichier .json enregistré avant</small></span></button>
       <hr>
-      <button data-act="new">✨ <span>Nouvelle BD</span></button>
-      <button data-act="demo">🦸 <span>BD d'exemple</span></button>
+      <button data-act="new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg><span>Nouvelle BD</span></button>
+      <button data-act="demo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>BD d'exemple</span></button>
+      <span class="ver">Comic Lab · version 2026.12.15</span>
     </div>
   </div>
   <div class="menu">
-    <button class="hbtn primary" id="exportBtn">⬇<span class="t"> Exporter</span></button>
+    <button class="hbtn primary" id="exportBtn" aria-label="Exporter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="t">Exporter</span></button>
     <div class="menu-list" id="exportMenu">
-      <button data-act="png">🖼️ <span>Cette page en image<br><small>PNG haute qualité</small></span></button>
-      <button data-act="pngall">🗂️ <span>Toutes les pages en images</span></button>
-      <button data-act="pdf">📄 <span>Toute la BD en PDF<br><small>pour imprimer ou rendre au prof</small></span></button>
-      <button data-act="print">🖨️ <span>Imprimer la BD</span></button>
-      <button data-act="publish" id="publishItem" hidden>📤 <span>Publier sur le mur<br><small>pour que la classe la lise</small></span></button>
+      <button data-act="png"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span>Cette page en image<br><small>PNG haute qualité</small></span></button>
+      <button data-act="pngall"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="14" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h10"/></svg><span>Toutes les pages en images</span></button>
+      <button data-act="pdf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg><span>Toute la BD en PDF<br><small>pour imprimer ou rendre au prof</small></span></button>
+      <button data-act="print"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Imprimer la BD</span></button>
+      <button data-act="publish" id="publishItem" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span>Publier sur le mur<br><small>pour que la classe la lise</small></span></button>
+    </div>
+  </div>
+  <div class="mg-suite">
+    <button class="hbtn ghost icon" id="mgSuiteBtn" aria-expanded="false" aria-controls="mgSuite" aria-label="Changer d'outil" title="Outils Mr G's"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg></button>
+    <div class="mg-suite__panel" id="mgSuite" hidden><p>Outils Mr G's</p>
+      <a class="mg-suite__app" href="https://mr-g-s-arcade.web.app" style="--tool:var(--tool-arcade)"><span class="mg-suite__ico">A</span>Arcade</a>
+      <a class="mg-suite__app" href="https://mr-g-s-arcade.web.app/words/" style="--tool:var(--tool-words)"><span class="mg-suite__ico">Aa</span>Words</a>
+      <a class="mg-suite__app" href="https://mrsghub.netlify.app/" style="--tool:var(--tool-hub)"><span class="mg-suite__ico">H</span>Hub</a>
+      <a class="mg-suite__app" href="https://mr-g-s-arcade.web.app/puzzle/" style="--tool:var(--tool-puzzle)"><span class="mg-suite__ico">#</span>Puzzle Lab</a>
+      <a class="mg-suite__app" href="https://mr-g-s-arcade.web.app/docs/" style="--tool:var(--tool-docs)"><span class="mg-suite__ico">D</span>Magic docs</a>
+      <span class="mg-suite__app" aria-current="true" style="--tool:var(--tool-comic)"><span class="mg-suite__ico">C</span>Comic Lab</span>
     </div>
   </div>
 </header>
 <main>
   <nav id="rail" aria-label="Bibliothèques">
-    <button class="tab active" data-tab="layout"><span class="ico">▦</span>Cases</button>
-    <button class="tab" data-tab="chars"><span class="ico">🧑</span>Persos</button>
-    <button class="tab" data-tab="bubbles"><span class="ico">💬</span>Bulles</button>
-    <button class="tab" data-tab="text"><span class="ico">🅰️</span>Textes</button>
-    <button class="tab" data-tab="scenes"><span class="ico">🏙️</span>Décors</button>
-    <button class="tab manga-tab" data-tab="manga"><span class="ico">🌸</span>Manga</button>
-    <button class="tab" data-tab="objects"><span class="ico">🎒</span>Objets</button>
-    <button class="tab" data-tab="stickers"><span class="ico">⭐</span>Stickers</button>
-    <button class="tab" data-tab="fx"><span class="ico">💥</span>Effets</button>
-    <button class="tab" data-tab="images"><span class="ico">🖼️</span>Images</button>
+    <button class="tab active" data-tab="layout"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 11h18M12 11v10"/></svg></span>Cases</button>
+    <button class="tab" data-tab="chars"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Persos</button>
+    <button class="tab" data-tab="bubbles"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span>Bulles</button>
+    <button class="tab" data-tab="text"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>Textes</button>
+    <button class="tab" data-tab="scenes"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 18 6-7 4 5 3-3 5 5"/><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="16" cy="8" r="2"/></svg></span>Décors</button>
+    <button class="tab manga-tab" data-tab="manga"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 5 14 3 12 3s2 2 0 6.5M14.4 11.2c3.8-3 6.4.3 6.4-1.6s-3 1.4-6.4 1.6M13.5 14.2c2.6 4.2-1.5 5.6.2 6.2s.8-2.9-.2-6.2M10.5 14.2c-1 3.3-1.9 6.8-.2 6.2s-2.4-2-.2-6.2M9.6 11.2c-3.4-.2-6.4-3.5-6.4-1.6s2.6-1.4 6.4 1.6"/></svg></span>Manga</button>
+    <button class="tab" data-tab="objects"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Objets</button>
+    <button class="tab" data-tab="stickers"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Stickers</button>
+    <button class="tab" data-tab="fx"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg></span>Effets</button>
+    <button class="tab" data-tab="images"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>Images</button>
   </nav>
   <section id="library" aria-live="polite"></section>
   <section id="workspace">
@@ -331,7 +482,7 @@ a.hbtn{text-decoration:none}
       <div class="charOpts" id="charOpts"></div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
-      <button class="mini" id="charCancel">Annuler</button>
+      <button class="hbtn ghost" id="charCancel">Annuler</button>
       <button class="hbtn primary" id="charOk">Ajouter à la BD</button>
     </div>
   </div>
@@ -342,7 +493,7 @@ a.hbtn{text-decoration:none}
     <h2 id="confirmTitle">Sûr ?</h2>
     <p id="confirmText"></p>
     <div class="row" style="justify-content:flex-end">
-      <button class="mini" id="confirmNo">Annuler</button>
+      <button class="hbtn ghost" id="confirmNo">Annuler</button>
       <button class="hbtn primary" id="confirmYes">Oui</button>
     </div>
   </div>
@@ -350,14 +501,14 @@ a.hbtn{text-decoration:none}
 
 <div class="modal-bg" id="libModal">
   <div class="modal" style="max-width:760px">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">📚 Mes BD</h2><button class="mini" id="libClose">✕ Fermer</button></div>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Mes BD</h2><button class="hbtn ghost" id="libClose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Fermer</button></div>
     <div id="libBody"></div>
   </div>
 </div>
 
 <div class="modal-bg" id="pubModal">
   <div class="modal">
-    <h2 id="pubTitle">📤 Publier sur le mur</h2>
+    <h2 id="pubTitle">Publier sur le mur</h2>
     <div id="pubBody"></div>
   </div>
 </div>
@@ -365,10 +516,10 @@ a.hbtn{text-decoration:none}
 <div class="modal-bg reader-bg" id="reader">
   <div class="modal">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
-      <button class="hbtn" id="rdPrev">◀ Page précédente</button>
+      <button class="hbtn" id="rdPrev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Page précédente</button>
       <strong id="rdLbl"></strong>
-      <button class="hbtn" id="rdNext">Page suivante ▶</button>
-      <button class="hbtn" id="rdClose">✕ Fermer</button>
+      <button class="hbtn" id="rdNext">Page suivante<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="hbtn ghost" id="rdClose" style="color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Fermer</button>
     </div>
     <img id="readerImg" alt="Page de la BD">
   </div>
@@ -1933,7 +2084,7 @@ async function cloudSave(silent) {
   const { F, db, Au, auth } = await fbInit(); if (!auth.currentUser) await Au.signInAnonymously(auth);
   const code = projCode || genCode(8), data = await packForCloud();
   try {
-    await F.setDoc(F.doc(db, 'bdDrafts', code), { title: censor(doc.title || 'Ma BD').slice(0, 80), author: localStorage.getItem('ew-name') || '', wall: (typeof WALL !== 'undefined' && WALL) || '', updatedAt: Date.now(), pages: doc.pages.length, data });
+    await F.setDoc(F.doc(db, 'bdDrafts', code), { title: censor(doc.title || 'Ma BD').slice(0, 80), wall: (typeof WALL !== 'undefined' && WALL) || '', updatedAt: Date.now(), pages: doc.pages.length, data });
   } catch (e) { setCloudStat('err'); throw e; }
   projCode = code; cloudDirty = false; await saveProject().catch(() => { }); setCloudStat('ok');
   if (!silent) toast('☁️ BD enregistrée en ligne. Code : ' + fmtCode(code));
@@ -2246,7 +2397,7 @@ function doAct(a, v, b) {
 /* ================= Pages ================= */
 function renderPagesBar() {
   $('#pagesBar').innerHTML = doc.pages.map((p, i) => `<button class="pg${i === cur ? ' on' : ''}" data-pg="${i}">Page ${i + 1}</button>`).join('') +
-    `<button class="mini" data-pgact="add">➕ Nouvelle page</button><div class="pgtools"><button class="mini" data-pgact="dup">⧉ Dupliquer la page</button><button class="mini" data-pgact="left" title="Déplacer avant">◀</button><button class="mini" data-pgact="right" title="Déplacer après">▶</button><button class="mini danger" data-pgact="del">🗑 Supprimer la page</button></div>`;
+    `<button class="mini" data-pgact="add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouvelle page</button><div class="pgtools"><button class="mini" data-pgact="dup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="14" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h10"/></svg> Dupliquer la page</button><button class="mini" data-pgact="left" title="Déplacer avant" aria-label="Déplacer avant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="mini" data-pgact="right" title="Déplacer après" aria-label="Déplacer après"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="mini danger" data-pgact="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Supprimer la page</button></div>`;
 }
 $('#pagesBar').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -2495,9 +2646,9 @@ async function exportAct(a) {
   if (a === 'print') return printAll();
   try {
     if (a === 'png') { toast('Création de l’image…'); await saveFile(`${fileBase()}-page${cur + 1}.png`, await toBlob(await renderToCanvas(page(), 2))); }
-    if (a === 'pngall') { toast('Création des images…'); await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'); const z = new JSZip(); for (let i = 0; i < doc.pages.length; i++) z.file(`page-${i + 1}.png`, await toBlob(await renderToCanvas(doc.pages[i], 2))); await saveFile(`${fileBase()}-pages.zip`, await z.generateAsync({ type: 'blob' })); }
+    if (a === 'pngall') { toast('Création des images…'); await loadScript('bd-assets/lib/jszip.min.js'); const z = new JSZip(); for (let i = 0; i < doc.pages.length; i++) z.file(`page-${i + 1}.png`, await toBlob(await renderToCanvas(doc.pages[i], 2))); await saveFile(`${fileBase()}-pages.zip`, await z.generateAsync({ type: 'blob' })); }
     if (a === 'pdf') {
-      toast('Création du PDF…'); await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      toast('Création du PDF…'); await loadScript('bd-assets/lib/jspdf.umd.min.js');
       const { jsPDF } = window.jspdf; let pdf = null;
       for (const pg of doc.pages) { const W = pg.w * .75, H = pg.h * .75, o = W > H ? 'l' : 'p'; if (!pdf) pdf = new jsPDF({ orientation: o, unit: 'pt', format: [W, H] }); else pdf.addPage([W, H], o); pdf.addImage((await renderToCanvas(pg, 2)).toDataURL('image/jpeg', .92), 'JPEG', 0, 0, W, H); }
       await saveFile(`${fileBase()}.pdf`, pdf.output('blob'));
@@ -2537,7 +2688,7 @@ function openPublish(msg) {
   if (!WALL) return toast('Ouvre l’atelier BD depuis un mur pour pouvoir y publier ta BD.');
   if (editing) stopEdit();
   const name = localStorage.getItem('ew-name') || '';
-  $('#pubTitle').textContent = '📤 Publier sur le mur ' + WALL;
+  $('#pubTitle').textContent = 'Publier sur le mur ' + WALL;
   $('#pubBody').innerHTML = `<p class="hint" style="color:var(--muted)">Ta BD (${doc.pages.length} page${doc.pages.length > 1 ? 's' : ''}) sera envoyée sur le mur. Si le professeur valide les publications, elle apparaîtra après son accord.</p>
     <div class="field"><label for="pubT">Titre de la BD</label><input type="text" id="pubT" maxlength="80" value="${esc(doc.title || '')}"></div>
     <div class="field"><label for="pubN">Ton prénom</label><input type="text" id="pubN" maxlength="30" value="${esc(name)}" placeholder="Ex : Léa"></div>
@@ -2656,13 +2807,13 @@ $('#undoBtn').onclick = undo; $('#redoBtn').onclick = redo;
 $('#projTitle').addEventListener('change', e => { const c = censor(e.target.value); if (c !== e.target.value) { e.target.value = c; toast('🙊 Oups ! Les gros mots sont interdits : remplacés par #@$%!'); } doc.title = c; commit(); });
 function setTab(t) { tab = t; $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t)); renderLibrary(); $('#library').scrollTop = 0; if (innerWidth <= 860) $('#library').classList.add('open'); }
 $('#rail').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; if (innerWidth <= 860 && tab === b.dataset.tab && $('#library').classList.contains('open')) { $('#library').classList.remove('open'); return; } setTab(b.dataset.tab); });
-function fitZoom() { if (!zoomFitMode) return; const w = $('#workspace'), pg = page(); zoom = clamp(Math.min((w.clientWidth - 80) / pg.w, (w.clientHeight - 110) / pg.h), .2, 1.6); }
+function fitZoom() { if (!zoomFitMode || !doc) return; const w = $('#workspace'), pg = page(); zoom = clamp(Math.min((w.clientWidth - 80) / pg.w, (w.clientHeight - 110) / pg.h), .2, 1.6); }
 function setZoom(z) { zoomFitMode = false; zoom = clamp(z, .2, 3); renderPage(); renderOverlay(); $('#zoomLbl').textContent = Math.round(zoom * 100) + '%'; }
 $('#zoomIn').onclick = () => setZoom(Math.round((zoom + .1) * 10) / 10);
 $('#zoomOut').onclick = () => setZoom(Math.round((zoom - .1) * 10) / 10);
 $('#zoomFit').onclick = () => { zoomFitMode = true; fitZoom(); render(); };
 $('#workspace').addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); } }, { passive: false });
-addEventListener('resize', () => { if (zoomFitMode) { fitZoom(); renderPage(); renderOverlay(); $('#zoomLbl').textContent = Math.round(zoom * 100) + '%'; } });
+addEventListener('resize', () => { if (!doc) return; if (zoomFitMode) { fitZoom(); renderPage(); renderOverlay(); $('#zoomLbl').textContent = Math.round(zoom * 100) + '%'; } });
 function render() { renderPage(); renderOverlay(); renderPagesBar(); renderProps(); renderLibrary(); $('#zoomLbl').textContent = Math.round(zoom * 100) + '%'; }
 
 /* ================= BD d'exemple ================= */
@@ -2708,6 +2859,15 @@ function demoDoc() {
   const code = QS.get('code');
   if (code) { try { await cloudLoad(code); if (QS.get('post')) toast('✏️ Modifie ta BD puis republie-la : l’ancienne version sera remplacée sur le mur.'); } catch (e) { toast('⚠️ ' + cloudErr(e)); } }
   else if (WALL && list.length) openLib(true);
+})();
+/* ---- Sélecteur d'outils Mr G's (charte commune) ---- */
+(() => {
+  const b = document.getElementById('mgSuiteBtn'), p = document.getElementById('mgSuite');
+  if (!b || !p) return;
+  const set = o => { b.setAttribute('aria-expanded', o); p.hidden = !o; };
+  b.addEventListener('click', e => { e.stopPropagation(); set(p.hidden); });
+  document.addEventListener('pointerdown', e => { if (!p.hidden && !p.contains(e.target) && e.target !== b && !b.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
 })();
 </script>
 </body></html>
