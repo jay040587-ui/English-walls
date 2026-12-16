@@ -2682,6 +2682,7 @@ async function fbInit() {
   await new Promise(r => { const u = Au.onAuthStateChanged(auth, () => { u(); r(); }); });
   fb = { Au, F, auth, db }; return fb;
 }
+if (WALL) { const su = document.querySelector('.mg-suite'); if (su) su.hidden = true; }
 const wallUrl = () => { const u = new URL('index.html', location.href); u.search = '?w=' + WALL; return u.toString(); };
 const pubClose = () => $('#pubModal').classList.remove('open');
 function openPublish(msg) {
