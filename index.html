@@ -1341,7 +1341,7 @@ function fillCard(el, p) {
   const badges = []; if (p.armed && tm) badges.push(`<span class="badge b-armed" title="Apparaîtra à la fin du minuteur">⏳ Fin de « ${esc(timerName(p.trigger?.timerId))} »</span>`); else if (p.hidden && tm) badges.push('<span class="badge b-hidden">🙈 Caché</span>'); if (p.status === 'pending') badges.push('<span class="badge b-pend">⏳ En attente</span>');
   let tools = '';
   const ebd = p.draft && (tm || isAuthor(p)) ? `<button class="ct" data-a="editbd" title="Modifier la BD dans l’atelier">🎨</button>` : '';
-  if (tm) tools = ebd + (t === 'highlight' ? '<button class="ct" data-a="spot" title="Afficher en grand sur tous les écrans">📣</button>' : '') + `<button class="ct" data-a="edit" title="Modifier">✏️</button><button class="ct" data-a="hide" title="${p.hidden ? 'Révéler aux élèves' : 'Cacher aux élèves'}">${p.hidden ? '👁' : '🙈'}</button><button class="ct" data-a="del" title="Supprimer">🗑</button>`;
+  if (tm) tools = ebd + (t === 'highlight' ? '<button class="ct" data-a="spot" title="Afficher en grand sur tous les écrans">📣</button>' : '') + `<button class="ct" data-a="copy" title="Copier vers un autre mur">📋</button><button class="ct" data-a="edit" title="Modifier">✏️</button><button class="ct" data-a="hide" title="${p.hidden ? 'Révéler aux élèves' : 'Cacher aux élèves'}">${p.hidden ? '👁' : '🙈'}</button><button class="ct" data-a="del" title="Supprimer">🗑</button>`;
   else if (mine) tools = ebd + `<button class="ct" data-a="del" title="Supprimer">🗑</button>`;
   const head = (tm || badges.length || tools) ? `<div class="card-head">${tm ? '<span class="drag" title="Déplacer">⠿</span>' : ''}${badges.join('')}<div class="card-tools">${tools}</div></div>` : '';
   const fmt = effFormat(), free = fmt === 'free';
@@ -1383,7 +1383,7 @@ function bodyHTML(p, tm) {
 function fillFoot(el, p) {
   const f = $('.card-foot', el); if (!f) return;
   if (TYPES[p.type]?.widget || p.type === 'highlight') { f.hidden = true; f.innerHTML = ''; return; }
-  const w = S.wall, showA = (w.showAuthors !== false || teacherMode()) && p.authorUid !== w.ownerUid;
+  const w = S.wall, showA = (w.showAuthors !== false || teacherMode()) && (p.authorUid !== w.ownerUid || (!!p.authorName && p.authorName !== (w.ownerName || '') && p.authorName !== 'Teacher'));
   const right = [];
   if (w.allowLikes !== false) { const n = Object.keys(p.likes || {}).length, on = !!(p.likes || {})[S.user?.uid]; right.push(`<button class="fbtn like ${on ? 'on' : ''}" data-f="like" title="J'aime">${on ? '❤️' : '🤍'} ${n || ''}</button>`); }
   if (w.allowComments !== false || (p.cc || 0) > 0) right.push(`<button class="fbtn" data-f="cm" title="Commentaires">💬 ${p.cc || ''}</button>`);
@@ -1395,11 +1395,42 @@ function fillFoot(el, p) {
     else openComments(post);
   });
 }
+/* ---------------- copier une publication vers un autre mur (ou dupliquer sur ce mur) ---------------- */
+const COPY_SKIP = ['id', 'wallId', 'authorUid', 'status', 'hidden', 'likes', 'cc', 'createdAt', 'order', 'x', 'y', 'sectionId', 'draft', 'auto', 'armed', 'trigger'];
+function myWallsOnce() {
+  return new Promise(res => { let done = false, u = null; u = S.store.watchMyWalls(S.user.uid, ws => { if (done) return; done = true; res(ws || []); setTimeout(() => { try { u && u(); } catch { } }, 0); }); });
+}
+async function copyPost(p) {
+  let walls = [];
+  try { walls = await myWallsOnce(); } catch (e) { console.error(e); }
+  if (!walls.length) return toast('Aucun mur trouvé.', 'err');
+  walls.sort((a, b) => (a.id === S.wallId) - (b.id === S.wallId) || (b.updatedAt || 0) - (a.updatedAt || 0));
+  const m = modal({ title: 'Copier la publication', body: `
+    <label class="f" for="cpw">Vers le mur</label>
+    <select id="cpw">${walls.map(w => `<option value="${esc(w.id)}">${esc(w.title || 'Sans titre')}${w.id === S.wallId ? ' (ce mur : dupliquer)' : ''} · ${esc(w.id)}</option>`).join('')}</select>
+    <div id="cps"></div>
+    <label class="f" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cph" style="width:auto"> Cacher la copie aux élèves (tu la révèles quand tu veux)</label>
+    <p class="muted" style="margin-top:10px">La copie arrive sans ses « j'aime » ni ses commentaires. La publication d'origine ne change pas.${p.draft ? ' Une BD copiée ne peut plus être modifiée dans l’atelier : seule l’originale le peut.' : ''}</p>`,
+    actions: [{ label: 'Annuler' }, { label: 'Copier', cls: 'primary', onClick: async el => {
+      const to = $('#cpw', el).value, dest = walls.find(w => w.id === to); if (!dest) return false;
+      const sec = $('#cpsec', el)?.value || '', now = Date.now();
+      const base = Object.fromEntries(Object.entries(clean(p)).filter(([k]) => !COPY_SKIP.includes(k)));
+      const full = { ...base, authorUid: S.user.uid, authorName: p.authorName || '', status: 'approved', hidden: !!$('#cph', el).checked, likes: {}, cc: 0, createdAt: now, order: now };
+      if (sec) full.sectionId = sec;
+      if ((dest.format || 'columns') === 'free') { full.x = 40 + Math.round(Math.random() * 80); full.y = 40 + Math.round(Math.random() * 80); full.w = full.w || 300; }
+      await S.store.addPost(to, clean(full));
+      toast(to === S.wallId ? 'Publication dupliquée ✓' : `Copiée sur « ${dest.title || to} » ✓`, 'ok');
+    } }] });
+  const drawSec = () => { const d = walls.find(w => w.id === $('#cpw', m.el).value), secs = (d && d.sections) || [], cur = d && d.id === S.wallId ? p.sectionId : '';
+    $('#cps', m.el).innerHTML = secs.length ? `<label class="f" for="cpsec" style="margin-top:12px">Dans la section</label><select id="cpsec">${secs.map(s => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.title || 'Section')}</option>`).join('')}</select>` : ''; };
+  $('#cpw', m.el).onchange = drawSec; drawSec();
+}
 async function cardAction(p, a, el) {
   if (a === 'edit') return openEditor(p);
   if (a === 'hide') { const v = !p.hidden; p.hidden = v; el._sig = null; cardEl(p); return guard(() => S.store.updatePost(S.wallId, p.id, { hidden: v })); }
   if (a === 'del') { if (await confirmBox(p.draft ? 'Supprimer cette BD ? Sa sauvegarde en ligne sera aussi effacée.' : 'Supprimer cette publication ?', 'Supprimer')) guard(async () => { await S.store.deletePost(S.wallId, p.id); dropDrafts([p]); }); return; }
   if (a === 'spot') return showSpot(p);
+  if (a === 'copy') return copyPost(p);
   if (a === 'read') return openComic(p);
   if (a === 'editbd') { const u = new URL('bd.html', location.href); u.search = ''; u.searchParams.set('w', S.wallId); u.searchParams.set('code', p.draft); u.searchParams.set('post', p.id); if (p.sectionId) u.searchParams.set('s', p.sectionId); const w = window.open(u.toString(), '_blank'); if (!w) location.href = u.toString(); return; }
   if (a === 'fs') { const t = $('.emb', el) || el; (t.requestFullscreen || t.webkitRequestFullscreen)?.call(t); }
